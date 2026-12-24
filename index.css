@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-forest-deep: #142D26;
+  --color-forest-darkest: #0E211C;
+  --color-forest-rich: #214638;
+  --color-ivory: #F3EBDD;
+  --color-cream: #FFFDF7;
+  --color-gold: #C6A15B;
+  --color-gold-light: #D7B574;
+  --color-gold-deep: #8B6B2E;
+  --color-charcoal: #252B27;
+  --color-charcoal-muted: #4E5650;
+  --color-ivory-muted: #D3C9B7;
+  --color-line: rgba(198, 161, 91, 0.24);
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 62px;
+    background-color: #142D26;
+    color: #F3EBDD;
+    font-family: var(--font-body);
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 76px;
+    }
+  }
+
+  body {
+    background-color: #142D26;
+    color: #F3EBDD;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #C6A15B;
+    color: #142D26;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C6A15B;
+    outline-offset: 3px;
+  }
+}
+
+/* Leaflet Forest Theme Adjustments */
+.leaflet-container {
+  background-color: #142D26;
+  font-family: var(--font-body);
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #142D26;
+  color: #F3EBDD;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(10, 25, 20, 0.55);
+}
+
+.leaflet-popup-tip {
+  background-color: #142D26;
+}
+
+.leaflet-popup-close-button {
+  color: #D3C9B7 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #C6A15B !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(198, 161, 91, 0.35) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(10, 25, 20, 0.45) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #142D26 !important;
+  color: #F3EBDD !important;
+  border-color: rgba(243, 235, 221, 0.16) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #214638 !important;
+  color: #D7B574 !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(20, 45, 38, 0.9) !important;
+  color: #D3C9B7 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #D7B574 !important;
+}
+
+.hm-map-pin svg {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+  transform-origin: center bottom;
+}
+
+.hm-map-pin:hover svg {
+  transform: scale(1.14);
+  filter: drop-shadow(0 6px 12px rgba(10, 25, 20, 0.65)) !important;
+}
+
+.heritage-spread {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heritage-spread.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes checklistPop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.6;
+  }
+  55% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.checklist-pop {
+  animation: checklistPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes checklistCompleteGlow {
+  0% {
+    transform: scale(0.985);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.checklist-complete-banner {
+  animation: checklistCompleteGlow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes weatherCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.weather-card-enter {
+  animation: weatherCardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(0.82);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart-pop {
+  animation: heartPop 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes favouriteCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.favourite-card-enter {
+  animation: favouriteCardEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes assistantPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.assistant-panel-enter {
+  animation: assistantPanelEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chatMessageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-message-enter {
+  animation: chatMessageEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heritage-spread {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Maharashtra",
+  "description": "Discover the hidden beauty of Maharashtra. Explore ancient forts, caves, waterfalls, coastal escapes, interactive maps, and trip-planning tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

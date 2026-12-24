@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Discover the hidden beauty of Maharashtra. Explore ancient forts, caves, waterfalls, heritage and extraordinary destinations.">
+
+    <meta name="theme-color" content="#0b1220">
+
+    <title>Hidden Maharashtra | Discover Beyond the Ordinary</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header" id="site-header">
+
+        <div class="header-inner">
+
+            <a href="#home" class="brand" aria-label="Hidden Maharashtra home">
+
+                <span class="brand-mark">HM</span>
+
+                <span class="brand-text">
+                    <span class="brand-name">HIDDEN MAHARASHTRA</span>
+                    <span class="brand-tag">DISCOVER THE UNSEEN</span>
+                </span>
+
+            </a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <ul class="site-menu" id="site-menu">
+
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#explore">Explore</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#heritage">Heritage</a></li>
+                    <li><a href="#experiences">Experiences</a></li>
+                    <li><a href="#trip-planner">Trip Planner</a></li>
+                    <li><a href="#budget-calculator">Budget Calculator</a></li>
+                    <li><a href="#travel-checklist">Travel Checklist</a></li>
+                    <li><a href="#weather-explorer">Weather Explorer</a></li>
+                    <li><a href="#about">About</a></li>
+
+                </ul>
+
+            </nav>
+
+            <button class="nav-toggle"
+                id="nav-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu">
+
+                <span class="nav-toggle-bars"></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main id="main-content">
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section id="home" class="section hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="section-inner hero-content">
+
+                <p class="eyebrow">DISCOVER THE UNSEEN</p>
+
+                <h1>
+                    Hidden
+                    <span>Maharashtra</span>
+                </h1>
+
+                <p class="hero-tagline">
+                    Beyond the famous. Into the extraordinary.
+                </p>
+
+                <p class="hero-description">
+                    Explore forgotten forts, ancient caves,
+                    peaceful landscapes and stories waiting
+                    to be discovered.
+                </p>
+
+                <a href="#explore" class="hero-button">
+                    Explore Destinations
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-scroll">
+                <span>SCROLL TO EXPLORE</span>
+                <span aria-hidden="true">↓</span>
+            </div>
+
+        </section>
+
+        <!-- ================= EXPLORE SECTION ================= -->
+
+        <section id="explore" class="section">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+                <h2>Explore Maharashtra</h2>
+
+                <p class="section-description">
+                    Discover remarkable destinations hidden
+                    across the landscapes of Maharashtra.
+                </p>
+
+                <div class="explore-controls">
+
+                    <input
+                        type="search"
+                        id="destination-search"
+                        class="search-input"
+                        placeholder="Search destinations..."
+                        aria-label="Search destinations">
+
+                    <div class="filter-buttons" id="filter-buttons">
+
+                        <button class="filter-btn active"
+                            data-category="All">All</button>
+
+                        <button class="filter-btn"
+                            data-category="Fort">Forts</button>
+
+                        <button class="filter-btn"
+                            data-category="Cave">Caves</button>
+
+                        <button class="filter-btn"
+                            data-category="Waterfall">Waterfalls</button>
+
+                        <button class="filter-btn"
+                            data-category="Coast">Coast</button>
+
+                        <button class="filter-btn"
+                            data-category="Nature">Nature</button>
+
+                        <button class="filter-btn"
+                            data-category="Hill Station">Hill Stations</button>
+
+                    </div>
+
+                </div>
+
+                <div class="destination-grid" id="destination-grid">
+                    <!-- Destination cards generated using JavaScript -->
+                </div>
+
+                <p class="empty-state" id="empty-state" hidden>
+                    No destinations found. Try another search.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PHOTO GALLERY ================= -->
+
+        <section class="section section-alt" id="gallery">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">VISUAL JOURNEY</p>
+
+                <h2>Discover Maharashtra Through Photos</h2>
+
+                <p class="section-description">
+                    Explore the beauty, history and culture of Maharashtra.
+                    Click any photograph to view it in a larger size.
+                </p>
+
+                <div id="photo-gallery" class="photo-gallery"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= INTERACTIVE MAP ================= -->
+
+        <section class="section" id="map-section">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">EXPLORE GEOGRAPHICALLY</p>
+
+                <h2>Explore Maharashtra on Map</h2>
+
+                <p class="section-description">
+                    Discover the locations of Maharashtra's beautiful forts,
+                    caves, waterfalls, beaches and hill stations.
+                </p>
+
+                <div class="map-filters">
+
+                    <div class="map-search">
+
+                        <div class="map-location-control">
+
+                            <button type="button" id="use-my-location">
+                                📍 Use My Location
+                            </button>
+
+                            <p id="location-message" aria-live="polite"></p>
+
+                        </div>
+
+                        <input
+                            type="text"
+                            id="map-search-input"
+                            placeholder="Search destination (e.g. Ajanta Caves)..."
+                            autocomplete="off">
+
+                        <button type="button" id="map-search-button">
+                            Search
+                        </button>
+
+                    </div>
+
+                    <button class="map-filter active"
+                        data-map-category="All">All Places</button>
+
+                    <button class="map-filter"
+                        data-map-category="Fort">Forts</button>
+
+                    <button class="map-filter"
+                        data-map-category="Cave">Caves</button>
+
+                    <button class="map-filter"
+                        data-map-category="Waterfall">Waterfalls</button>
+
+                    <button class="map-filter"
+                        data-map-category="Coast">Beaches</button>
+
+                    <button class="map-filter"
+                        data-map-category="Nature">Nature</button>
+
+                    <button class="map-filter"
+                        data-map-category="Hill Station">Hill Stations</button>
+
+                </div>
+
+                <div id="maharashtra-map"></div>
+
+                <!-- Nearby Tourist Attractions -->
+
+                <div class="nearby-section">
+
+                    <h3>Nearby Tourist Attractions</h3>
+
+                    <p class="section-description">
+                        Discover tourist destinations near your current location.
+                    </p>
+
+                    <div id="nearby-attractions">
+                        <p>Click "Use My Location" to discover nearby places.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= HERITAGE SECTION ================= -->
+
+        <section id="heritage" class="section section-alt">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">STORIES CARVED IN TIME</p>
+
+                <h2>A Legacy Beyond Centuries</h2>
+
+                <p class="section-description">
+                    Maharashtra is a land of remarkable history,
+                    architectural wonders and cultural traditions.
+                    Every fort, cave and ancient monument tells
+                    a story worth discovering.
+                </p>
+
+                <div class="heritage-grid">
+
+                    <article class="heritage-card">
+
+                        <span class="heritage-number">01</span>
+
+                        <h3>Historic Forts</h3>
+
+                        <p>
+                            Discover the magnificent forts
+                            that preserve Maharashtra's history
+                            and architectural heritage.
+                        </p>
+
+                    </article>
+
+                    <article class="heritage-card">
+
+                        <span class="heritage-number">02</span>
+
+                        <h3>Ancient Caves</h3>
+
+                        <p>
+                            Explore extraordinary rock-cut
+                            architecture, sculptures and
+                            centuries-old artistic traditions.
+                        </p>
+
+                    </article>
+
+                    <article class="heritage-card">
+
+                        <span class="heritage-number">03</span>
+
+                        <h3>Living Culture</h3>
+
+                        <p>
+                            Experience traditional art,
+                            local festivals, food and the
+                            cultural identity of Maharashtra.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= EXPERIENCES SECTION ================= -->
+
+        <section id="experiences" class="section">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">MAKE MEMORIES</p>
+
+                <h2>Experiences to Remember</h2>
+
+                <p class="section-description">
+                    More than sightseeing. Discover experiences
+                    that bring you closer to Maharashtra.
+                </p>
+
+                <div class="experience-grid">
+
+                    <article class="experience-card">
+
+                        <div class="experience-icon">⛰</div>
+
+                        <h3>Mountain Adventures</h3>
+
+                        <p>
+                            Discover scenic trails, trekking
+                            routes and beautiful hill landscapes.
+                        </p>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <div class="experience-icon">🌊</div>
+
+                        <h3>Coastal Escapes</h3>
+
+                        <p>
+                            Experience peaceful beaches,
+                            coastal villages and Konkan beauty.
+                        </p>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <div class="experience-icon">🏛</div>
+
+                        <h3>Heritage Exploration</h3>
+
+                        <p>
+                            Walk through history and explore
+                            remarkable architectural treasures.
+                        </p>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <div class="experience-icon">🌿</div>
+
+                        <h3>Nature Retreats</h3>
+
+                        <p>
+                            Escape into forests, waterfalls,
+                            lakes and peaceful natural places.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TRIP PLANNER ================= -->
+
+        <section id="trip-planner" class="section section-alt">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">PLAN YOUR NEXT ADVENTURE</p>
+
+                <h2>Create Your Journey</h2>
+
+                <p class="section-description">
+                    Build your own Maharashtra travel itinerary
+                    by choosing destinations you want to explore.
+                </p>
+
+                <div class="planner-container">
+
+                    <div class="planner-intro">
+
+                        <h3>Your Travel List</h3>
+
+                        <p>
+                            Add destinations from the Explore
+                            section to start planning your trip.
+                        </p>
+
+                    </div>
+
+                    <div class="planner-list" id="planner-list">
+
+                        <p class="planner-empty">
+                            Your itinerary is currently empty.
+                        </p>
+
+                    </div>
+
+                    <div class="planner-summary" id="planner-summary">
+
+                        <span>Selected destinations:</span>
+
+                        <strong id="planner-count">0</strong>
+
+                    </div>
+
+                    <div class="planner-download">
+
+                        <button
+                            type="button"
+                            id="download-travel-plan"
+                            class="download-plan-button">
+
+                            📄 Download My Travel Plan
+
+                        </button>
+
+                        <p>
+                            Download your selected destinations as a PDF.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= BUDGET CALCULATOR ================= -->
+
+        <section id="budget-calculator" class="budget-section">
+
+            <div class="section-heading">
+
+                <span class="section-tag">PLAN YOUR JOURNEY</span>
+
+                <h2>Smart Travel Budget Calculator</h2>
+
+                <p>
+                    Estimate your Maharashtra trip expenses before you travel.
+                </p>
+
+            </div>
+
+            <div class="budget-container">
+
+                <div class="budget-form">
+
+                    <h3>Enter Your Trip Details</h3>
+
+                    <label for="travellers">Number of Travellers</label>
+
+                    <input
+                        type="number"
+                        id="travellers"
+                        min="1"
+                        value="2">
+
+                    <label for="days">Number of Days</label>
+
+                    <input
+                        type="number"
+                        id="days"
+                        min="1"
+                        value="3">
+
+                    <label for="travel-cost">Travel Cost (₹)</label>
+
+                    <input
+                        type="number"
+                        id="travel-cost"
+                        min="0"
+                        value="2000">
+
+                    <label for="hotel-cost">Hotel Cost per Night (₹)</label>
+
+                    <input
+                        type="number"
+                        id="hotel-cost"
+                        min="0"
+                        value="1500">
+
+                    <label for="food-cost">
+                        Food Cost per Person per Day (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="food-cost"
+                        min="0"
+                        value="500">
+
+                    <label for="other-cost">Other Expenses (₹)</label>
+
+                    <input
+                        type="number"
+                        id="other-cost"
+                        min="0"
+                        value="1000">
+
+                    <button type="button" id="calculate-budget">
+                        Calculate My Budget
+                    </button>
+
+                </div>
+
+                <div class="budget-result" id="budget-result">
+
+                    <h3>Your Estimated Trip Budget</h3>
+
+                    <p>
+                        Enter your trip details and calculate your expenses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TRAVEL CHECKLIST ================= -->
+
+        <section id="travel-checklist" class="section section-alt">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">GET READY FOR YOUR ADVENTURE</p>
+
+                <h2>Travel Packing Checklist</h2>
+
+                <p class="section-description">
+                    Prepare for your Maharashtra journey.
+                    Check each item as you pack it.
+                </p>
+
+                <div class="checklist-container">
+
+                    <div class="checklist-header">
+
+                        <h3>My Travel Essentials</h3>
+
+                        <div class="checklist-progress">
+
+                            <span id="checklist-progress-text">
+                                0% Completed
+                            </span>
+
+                            <div class="progress-track">
+                                <div id="checklist-progress-bar"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="checklist-items">
+
+                        <div class="checklist-group">
+
+                            <h4>🎒 Travel Essentials</h4>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Identity Card
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Cash and Wallet
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Mobile Phone
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Power Bank
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Tickets and Documents
+                            </label>
+
+                        </div>
+
+                        <div class="checklist-group">
+
+                            <h4>👕 Clothing</h4>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Comfortable Clothes
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Extra Pair of Clothes
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Comfortable Shoes
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Jacket or Raincoat
+                            </label>
+
+                        </div>
+
+                        <div class="checklist-group">
+
+                            <h4>🧴 Personal Care</h4>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Toothbrush and Toothpaste
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Sunscreen
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Hand Sanitizer
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Personal Medicines
+                            </label>
+
+                        </div>
+
+                        <div class="checklist-group">
+
+                            <h4>🏕️ Adventure Items</h4>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Water Bottle
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Sunglasses
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Camera
+                            </label>
+
+                            <label>
+                                <input type="checkbox" class="packing-item">
+                                Small Backpack
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="checklist-footer">
+
+                        <p id="checklist-count">
+                            0 of 18 items packed
+                        </p>
+
+                        <button type="button" id="reset-checklist">
+                            Reset Checklist
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= WEATHER EXPLORER ================= -->
+
+        <section id="weather-explorer" class="section">
+
+            <div class="section-inner">
+
+                <p class="eyebrow">PLAN YOUR PERFECT JOURNEY</p>
+
+                <h2>Maharashtra Weather Explorer</h2>
+
+                <p class="section-description">
+                    Explore sample weather conditions across Maharashtra
+                    before planning your next adventure.
+                </p>
+
+                <div class="weather-container">
+
+                    <div class="weather-search">
+
+                        <label for="weather-destination">
+                            Select Tourist Destination
+                        </label>
+
+                        <select id="weather-destination">
+
+                            <option value="raigad">Raigad Fort</option>
+                            <option value="pratapgad">Pratapgad</option>
+                            <option value="ajanta">Ajanta Caves</option>
+                            <option value="ellora">Ellora Caves</option>
+                            <option value="matheran">Matheran</option>
+                            <option value="kaas">Kaas Plateau</option>
+                            <option value="lonar">Lonar Crater Lake</option>
+                            <option value="randha">Randha Falls</option>
+                            <option value="tarkarli">Tarkarli</option>
+                            <option value="sindhudurg">Sindhudurg Fort</option>
+                            <option value="murud">Murud-Janjira</option>
+                            <option value="elephanta">Elephanta Caves</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="weather-card">
+
+                        <div class="weather-icon" id="weather-icon">
+                            ☀️
+                        </div>
+
+                        <h3 id="weather-place">Raigad Fort</h3>
+
+                        <p class="weather-condition" id="weather-condition">
+                            Sunny
+                        </p>
+
+                        <div class="weather-temperature">
+                            <span id="weather-temperature">28</span>°C
+                        </div>
+
+                        <div class="weather-details">
+
+                            <div>
+                                <span>💧 Humidity</span>
+                                <strong id="weather-humidity">45%</strong>
+                            </div>
+
+                            <div>
+                                <span>💨 Wind</span>
+                                <strong id="weather-wind">12 km/h</strong>
+                            </div>
+
+                        </div>
+
+                        <p class="weather-note">
+                            Demonstration data only. Not a live weather forecast.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section id="about" class="section">
+
+            <div class="section-inner about-content">
+
+                <p class="eyebrow">OUR PURPOSE</p>
+
+                <h2>
+                    Discover the Maharashtra
+                    You Haven't Seen.
+                </h2>
+
+                <p class="section-description">
+
+                    Hidden Maharashtra is a digital tourism
+                    experience created to showcase the
+                    extraordinary destinations, cultural
+                    heritage and natural beauty of Maharashtra.
+
+                    Our mission is to encourage people to
+                    explore beyond popular tourist attractions
+                    and discover the stories that make this
+                    state special.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= DESTINATION DIALOG ================= -->
+
+    <dialog class="destination-dialog" id="destination-dialog">
+
+        <div class="dialog-content">
+
+            <button
+                class="dialog-close"
+                id="dialog-close"
+                type="button"
+                aria-label="Close destination details">
+
+                ×
+
+            </button>
+
+            <div id="dialog-body">
+                <!-- Destination details will appear here -->
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+
+                <span class="footer-name">
+                    HIDDEN MAHARASHTRA
+                </span>
+
+                <p class="footer-tagline">
+                    Discover Beyond the Ordinary.
+                </p>
+
+            </div>
+
+            <nav class="footer-links" aria-label="Footer navigation">
+
+                <a href="#home">Home</a>
+                <a href="#explore">Explore</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#heritage">Heritage</a>
+                <a href="#about">About</a>
+
+            </nav>
+
+            <p class="footer-credit">
+                © 2026 Hidden Maharashtra.
+                Created for discovery and exploration.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+    <script src="data.js"></script>
+    <script src="gallery.js"></script>
+    <script src="map.js"></script>
+    <script src="script.js"></script>
+    <script src="checklist.js"></script>
+    <script src="weather.js"></script>
+
+</body>
+</html>
